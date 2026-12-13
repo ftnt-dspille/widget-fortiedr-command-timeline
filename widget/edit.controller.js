@@ -8,14 +8,14 @@
 (function () {
   angular
     .module("cybersponse")
-    .controller("editFortiedrCommandTimeline120DevCtrl", editFortiedrCommandTimeline120DevCtrl);
+    .controller("editFortiedrCommandTimeline121DevCtrl", editFortiedrCommandTimeline121DevCtrl);
 
   // `config` is the SAVED config, injected -- not handed over on $scope. Without
   // it the editor shows stale defaults every time it reopens and closes the
   // modal with a fresh object, silently discarding the user's saved choices.
-  editFortiedrCommandTimeline120DevCtrl.$inject = ["$scope", "$uibModalInstance", "config"];
+  editFortiedrCommandTimeline121DevCtrl.$inject = ["$scope", "$uibModalInstance", "config"];
 
-  function editFortiedrCommandTimeline120DevCtrl($scope, $uibModalInstance, config) {
+  function editFortiedrCommandTimeline121DevCtrl($scope, $uibModalInstance, config) {
     var defaults = {
       title: "FortiEDR Command Timeline",
       showModules: true,

@@ -19,7 +19,7 @@ const graphModel = require("../widget/widgetAssets/js/timelineGraph.js");
 angular.module("cybersponse", []); // eslint-disable-line no-undef
 require("../widget/view.controller.js");
 
-const CTRL_NAME = "fortiedrCommandTimeline120DevCtrl";
+const CTRL_NAME = "fortiedrCommandTimeline121DevCtrl";
 const ngModule = window.angular.mock.module; // eslint-disable-line no-undef
 const ngInject = window.angular.mock.inject; // eslint-disable-line no-undef
 
@@ -179,14 +179,14 @@ describe("fortiedrCommandTimeline view controller", () => {
     expect(opts.elements.nodes.map((n) => n.data.id)).toEqual(
       ["5302", "5304", "net:1.1.1.1"]);
     expect(opts.elements.edges).toEqual([
-      { data: { id: "e0", source: "5302", target: "5304", net: false } },
-      { data: { id: "e1", source: "5304", target: "net:1.1.1.1", net: true } },
+      { data: expect.objectContaining({ id: "e0", source: "5302", target: "5304", net: false }) },
+      { data: expect.objectContaining({ id: "e1", source: "5304", target: "net:1.1.1.1", net: true }) },
     ]);
-    // Cards: name + PID, the kind an activity node committed, its command.
+    // Cards: name + PID, and the kind an activity node committed (commands live in the detail, not the card).
     expect(opts.elements.nodes[1].data.label).toBe(
-      "bash\nPID 5304\nCONNECTION STACK\n6 bash -c exec 3<>/dev/tcp/1.1.1.1/443");
+      "bash\nPID 5304\nCONNECTION STACK");
     expect(opts.elements.nodes[0].data.label).toBe(
-      "sudo\nPID 5302\nbash /tmp/edr_lab.sh all");
+      "sudo\nPID 5302");
     // The internet host card carries the API's own triple.
     expect(opts.elements.nodes[2].data.label).toBe(
       "Internet host\n1.1.1.1\nAS 13335 CLOUDFLARENET");

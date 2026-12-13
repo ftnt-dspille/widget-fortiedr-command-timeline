@@ -286,10 +286,10 @@ describe("cardLabel / kindText -- what the canvas card says", () => {
     expect(systemd.data.label).toBe("systemd\nPID 1");
   });
 
-  test("a command-bearing ancestry card adds its command line", () => {
+  test("a command-bearing ancestry card stays two lines: the command is in the detail, not the card", () => {
     const els = g.toElements(bashGraph());
     const sshd = els.nodes.find((n) => n.data.id === "5225");
-    expect(sshd.data.label).toBe("sshd\nPID 5225\n-D -R");
+    expect(sshd.data.label).toBe("sshd\nPID 5225");
   });
 
   test("an activity card names what it did", () => {
@@ -299,10 +299,7 @@ describe("cardLabel / kindText -- what the canvas card says", () => {
     expect(lines[0]).toBe("bash");
     expect(lines[1]).toBe("PID 5346");
     expect(lines[2]).toBe("CONNECTION STACK");
-    // The long command truncates with ASCII dots.
-    expect(lines[3]).toMatch(/^-c exec 3<>\/dev\/tcp\/1\.1\.1\.1\/443/);
-    expect(lines[3].endsWith("...")).toBe(true);
-    expect(lines[3].length).toBe(42);
+    expect(lines.length).toBe(3);
   });
 
   test("a merged node summarizes its kinds: first kind + count", () => {
@@ -311,11 +308,10 @@ describe("cardLabel / kindText -- what the canvas card says", () => {
     expect(control.data.label).toBe("control.exe\nPID 4392\nTHREAD CREATION STACK +2");
   });
 
-  test("long commands ellipsize with ASCII dots (no en/em dashes)", () => {
+  test("a long command never lands on the card (the card stays three lines)", () => {
     const label = g.cardLabel({ name: "bash", pid: "9", kinds: ["CONNECTION STACK"],
                                 command: "x".repeat(100), activity: true, net: null });
-    expect(label.split("\n")[3].endsWith("...")).toBe(true);
-    expect(label.split("\n")[3].length).toBe(42);
+    expect(label.split("\n").length).toBe(3);
   });
 
   test("kindText: ancestry-only -> empty; activity -> first kind; merged -> +N", () => {
@@ -346,7 +342,7 @@ describe("toElements", () => {
     const els = g.toElements(bashGraph());
     expect(els.edges.length).toBe(9);
     expect(els.edges[8]).toEqual({
-      data: { id: "e8", source: "5346", target: "net:1.1.1.1", net: true },
+      data: expect.objectContaining({ id: "e8", source: "5346", target: "net:1.1.1.1", net: true }),
     });
   });
 });
